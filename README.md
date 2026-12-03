@@ -1,21 +1,21 @@
 # Fake Job Recruitment Threat Hunting and OSINT Investigation
 
-A threat-hunting and open-source intelligence (OSINT) portfolio project documenting the investigation of suspicious and fraudulent cybersecurity job postings encountered during a real job search between September 30 and November 25, 2026.
+A threat-hunting and open-source intelligence (OSINT) portfolio project documenting the investigation of suspicious and fraudulent cybersecurity job postings encountered during a real job search between September 30 and December 2, 2026.
 
 **Investigator:** Ronald Wolf, SOC analyst candidate
 
-![Investigation verdicts across 23 cases: 2 confirmed scam, 7 likely fake, 14 not verified](verdict-breakdown.svg)
+![Investigation verdicts across 24 cases: 3 confirmed scam, 7 likely fake, 14 not verified](verdict-breakdown.svg)
 
 ## Purpose
 
 Job seekers, especially entry-level and career-changing candidates, may be attractive targets for suspected information-harvesting schemes. A fraudulent posting could solicit resumes and contact details before anyone questions it; whether any particular posting received or misused applicant information was not independently verified in these investigations. This project applies a structured investigation method to suspicious LinkedIn cybersecurity postings, documents the evidence for each case, correlates indicators across cases, and records what defensive lessons each investigation produced.
 
-Across twenty-three investigations, the outcomes were:
+Across twenty-four investigations, the outcomes were:
 
-- 2 confirmed scams (1 copied a real employer's job; 1 demanded a bank account, an ID/SSN, and WhatsApp contact by direct message after the application)
+- 3 confirmed scams (1 copied a real employer's job; 2 demanded a bank account, an ID/SSN, and WhatsApp contact by direct message after the application)
 - 7 likely fake verdicts (5 impersonation of real businesses, 1 fabricated employer identity, 1 aggregator front whose description presented a real employer that has no such role)
 - 14 postings that could not be verified and were skipped without being labelled fraudulent
-- 0 applications submitted to 22 of the 23 postings. The exception is Case-023, where the application was submitted before the posting was identified — the scam revealed itself only in the poster's follow-up message — and nothing beyond the application itself was shared: no bank account, no ID or SSN, no WhatsApp contact, and no reply was sent
+- 0 applications submitted to 22 of the 24 postings. The exceptions are Case-023 and Case-024, where the application was submitted before the posting was identified — in each case the scam revealed itself only in the poster's follow-up message — and nothing beyond the application itself was shared: no bank account, no ID or SSN, no WhatsApp contact, and no reply was sent
 
 ## Investigation Methodology
 
@@ -60,6 +60,7 @@ Within each case, confirmed facts, suspicious indicators, hypotheses, and unveri
 - Case-021 returns to the register's original impersonation pattern (Cases 002, 003, 005, 006): a Junior Cybersecurity Analyst posting, listed Ohio, US remote, under the name of A2G — Alliance Euro-Marocaine de Gériatrie et Gérontologie, a real French loi 1901 geriatrics association (2–10 people, Events Services, Paris) with no US presence, no cybersecurity function, and no website at all — its LinkedIn page's website field is a Google Form. The description is a wholly generic template with nothing specific to that employer, the role is corroborated nowhere, and the posting was removed from LinkedIn within about a day of going live. It is recorded as likely fake / impersonation, not a confirmed scam: no fee or information request was observed, and who created the posting is Not Verified.
 - Case-022 is TaskVerse a fourth time — the same aggregator front as Cases 015, 017, and 020, with a fourth technique: copied stale text. A "SOC Analyst" listing carries Optiv Cybersecurity Consultant text (assessments, control reviews, gap findings — no SOC work), no matching live posting exists on Optiv's own careers site, and the apply chain runs LinkedIn → FetchJobs → JobLeads, retitling the role at each hop, inventing a $140,000–$200,000 salary Optiv never published, and ending at a third-party resume upload rather than Optiv. Five further sightings rotating borrowed identities are logged inside the case. It is recorded as not verified, not fake: no harvesting mechanism was observed.
 - Case-023 is the register's second confirmed scam, and the first confirmed by direct contact. A Cybersecurity Analyst posting under Gattung (LinkedIn 4493442877, Remote US) was applied to on 2026-11-25; the same day the poster, Inayat Ur Rehman, messaged claiming to hire for a different company, FalconStar Capital, and demanding a valid US bank account "for payment purposes," a valid US ID or Social Security Number, and mandatory WhatsApp contact — no interview, no role details — from a profile in litigation support / legal operations. The funnel matches the Daily REDTeam / ZenSpark pattern documented in the job-watch records on 2026-11-19. No reply was sent and nothing beyond the application itself was shared.
+- Case-024 is the register's third confirmed scam, and the funnel's second full repetition. An Information Security Analyst posting under Harbor And Crown Real Estate was applied to on 2026-12-02 (application #109), with two flags recorded at submission — the employer verified only from the LinkedIn posting itself, and a location conflict (header On-site CA against description Remote US). The same afternoon the poster, Dionatan Moraes, messaged claiming to be assisting a different company, Ashforde, with hiring, and demanding a valid US bank account "for payment purposes," a valid US identification or a Social Security Number, and mandatory WhatsApp contact — no experience required, full training provided, no interview, no role details. The funnel matches Case-023 and the Daily REDTeam / ZenSpark pattern exactly. The posting's LinkedIn job ID and the poster's publicly listed affiliation were not recorded and are marked Not Verified. No reply was sent and nothing beyond the application itself was shared.
 
 The evidence supports a shared pattern and playbook across several cases. It does **not** establish that a single actor operates all of them, and this project makes no attribution claim.
 
@@ -116,7 +117,8 @@ Fake-Job-Threat-Hunting/
 │   ├── case-020.md
 │   ├── case-021.md
 │   ├── case-022.md
-│   └── case-023.md
+│   ├── case-023.md
+│   └── case-024.md
 ├── evidence/
 │   ├── evidence-register.md
 │   └── redacted-screenshots/
@@ -132,4 +134,4 @@ Fake-Job-Threat-Hunting/
 
 ## Responsible Disclosure and Privacy
 
-No suspicious party was contacted by the investigator during these investigations, and no test applications were submitted. In Case-023 the poster initiated contact after a genuine application; no reply was sent, and his private message is documented by its contents in summary, not reproduced in full. No applicant personal information appears in this repository. Identifiable individuals are referenced only where their name and affiliation were publicly displayed on the posting itself, and only as documented evidence. Suspicious behaviour is distinguished from proven fraud throughout.
+No suspicious party was contacted by the investigator during these investigations, and no test applications were submitted. In Cases 023 and 024 the poster initiated contact after a genuine application; no reply was sent, and the private messages are documented by their contents in summary, not reproduced in full. No applicant personal information appears in this repository. Identifiable individuals are referenced only where their name and affiliation were publicly displayed on the posting itself, and only as documented evidence. Suspicious behaviour is distinguished from proven fraud throughout.
